@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum LocationType {
+  CLASSROOM
+  OFFICE
+  LAB
+  STORE
+  CANTEEN
+  EXIT
+  OTHER
+}
+
+enum NavMode {
+  MANUAL
+  VOICE
+  EMERGENCY
+}
+
+enum NavStatus {
+  STARTED
+  COMPLETED
+  CANCELLED
+}
+
+enum EmergencySeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum EmergencyType {
+  FIRE
+  MEDICAL
+  PANIC
+  DRILL
+  OTHER
+}
+
+model User {
+  id             String          @id @default(cuid())
+  name           String
+  email          String          @unique
+  passwordHash   String
+  role           UserRole        @default(USER)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  navigationLogs NavigationLog[]
+  voiceCommands  VoiceCommand[]
+}
+
+model Building {
+  id              String           @id @default(cuid())
+  name            String
+  code            String           @unique
+  address         String?
+  objModelUrl     String?
+  objSourceName   String?
+  scanSummaryJson String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  floors          Floor[]
+  emergencyEvents EmergencyEvent[]
+}
+
+model Floor {
+  id              String           @id @default(cuid())
+  buildingId      String
+  level           Int
+  name            String
+  mapImageUrl     String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  building        Building         @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  locations       Location[]
+  emergencyEvents EmergencyEvent[]
+
+  @@unique([buildingId, level])
+}
+
+model Location {
+  id               String          @id @default(cuid())
+  floorId          String
+  name             String
+  type             LocationType
+  x                Float
+  y                Float
+  description      String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  floor            Floor           @relation(fields: [floorId], references: [id], onDelete: Cascade)
+  fromNavigations  NavigationLog[] @relation("NavigationFrom")
+  toNavigations    NavigationLog[] @relation("NavigationTo")
+  voiceCommands    VoiceCommand[]
+
+  @@unique([floorId, name])
+}
+
+model NavigationLog {
+  id             String     @id @default(cuid())
+  userId         String
+  fromLocationId String?
+  toLocationId   String?
+  mode           NavMode
+  status         NavStatus  @default(STARTED)
+  pathJson       String
+  startedAt      DateTime   @default(now())
+  endedAt        DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fromLocation   Location?  @relation("NavigationFrom", fields: [fromLocationId], references: [id], onDelete: SetNull)
+  toLocation     Location?  @relation("NavigationTo", fields: [toLocationId], references: [id], onDelete: SetNull)
+}
+
+model VoiceCommand {
+  id                    String    @id @default(cuid())
+  userId                String
+  transcript            String
+  intent                String
+  destinationLocationId String?
+  createdAt             DateTime  @default(now())
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  destinationLocation   Location? @relation(fields: [destinationLocationId], references: [id], onDelete: SetNull)
+}
+
+model EmergencyEvent {
+  id          String            @id @default(cuid())
+  buildingId  String
+  floorId     String?
+  type        EmergencyType
+  severity    EmergencySeverity
+  description String?
+  isActive    Boolean           @default(true)
+  startedAt   DateTime          @default(now())
+  endedAt     DateTime?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  building    Building          @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  floor       Floor?            @relation(fields: [floorId], references: [id], onDelete: SetNull)
+}

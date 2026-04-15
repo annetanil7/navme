@@ -1,0 +1,75 @@
+.char {
+  display: inline-block;
+  will-change: opacity, transform;
+}
+
+.fade {
+  animation: fadeIn forwards;
+}
+
+.slideUp {
+  animation: slideUpIn forwards;
+}
+
+.scale {
+  animation: scaleIn forwards;
+}
+
+.rotate {
+  animation: rotateIn forwards;
+}
+
+.typewriter {
+  animation: typewriterEffect steps(1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0);
+  }
+}
+
+@keyframes typewriterEffect {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}

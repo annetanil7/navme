@@ -1,0 +1,543 @@
+/* Page Base */
+.page {
+  min-height: 100vh;
+  position: relative;
+}
+
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/uploads/cinematic-style-mall.jpg?v=20260415a');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  z-index: 0;
+  background-color: #2a2a2a;
+}
+
+.page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.26) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 110px 16px 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.fixedNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.navPills {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.navPill {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navPill:hover {
+  color: rgba(255, 255, 255, 1);
+}
+
+.navPillActive {
+  color: #ffffff;
+  border-bottom: 2px solid #ffffff;
+  padding-bottom: 2px;
+}
+
+/* Header Section */
+.header {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  padding: 48px 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.headerContent {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.kicker {
+  margin: 0 0 12px 0;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+}
+
+.title {
+  margin: 0 0 16px 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  margin: 0 0 24px 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 700px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn,
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 200ms ease;
+  border: 1px solid transparent;
+}
+
+.primaryBtn {
+  background: #ffffff;
+  color: #1a1a1a;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.ghostBtn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.ghostBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Progress Bar */
+.progressContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60px;
+  padding: 0 16px;
+}
+
+.progressBar {
+  width: 100%;
+  max-width: 600px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.5) 100%);
+  border-radius: 999px;
+  transition: width 300ms cubic-bezier(0.4, 0.7, 0.2, 1);
+}
+
+/* Cards Section */
+.cardsSection {
+  position: relative;
+  margin-bottom: 80px;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 32px 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: all 400ms cubic-bezier(0.4, 0.7, 0.2, 1);
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.cardInner {
+  position: relative;
+}
+
+.cardIcon {
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 12px;
+  display: block;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+.cardNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.cardTitle {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+.cardDescription {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes floatIcon {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.timelineStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.5;
+  transition: all 300ms ease;
+}
+
+.timelineStepActive {
+  opacity: 1;
+}
+
+.timelineMarker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 300ms ease;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.timelineStepActive .timelineMarker {
+  background: rgba(255, 255, 255, 0.8);
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+.timelineLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  max-width: 100px;
+  line-height: 1.3;
+  transition: color 300ms ease;
+}
+
+.timelineStepActive .timelineLabel {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* CTA Section */
+.ctaSection {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.ctaCard {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  padding: 48px 40px;
+  text-align: center;
+  max-width: 600px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.ctaTitle {
+  margin: 0 0 12px 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ctaText {
+  margin: 0 0 24px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+  transition: all 200ms ease;
+  border: none;
+  cursor: pointer;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .shell {
+    padding: 32px 16px;
+  }
+
+  .header {
+    padding: 36px 28px;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+
+  .ctaCard {
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navContainer {
+    padding: 0 12px;
+  }
+
+  .navPills {
+    gap: 12px;
+  }
+
+  .navPill {
+    font-size: 12px;
+  }
+
+  .shell {
+    padding: 94px 12px 24px;
+  }
+
+  .header {
+    padding: 28px 20px;
+    margin-bottom: 32px;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+  }
+
+  .cardsGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .cardIcon {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  .cardTitle {
+    font-size: 16px;
+  }
+
+  .timeline {
+    gap: 12px;
+    padding: 16px;
+    flex-direction: column;
+  }
+
+  .timelineStep {
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .timelineLabel {
+    text-align: left;
+    max-width: none;
+  }
+
+  .ctaCard {
+    padding: 28px 20px;
+  }
+
+  .ctaTitle {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 88px 12px 16px;
+  }
+
+  .header {
+    padding: 20px 16px;
+    margin-bottom: 24px;
+  }
+
+  .headerActions {
+    flex-direction: column;
+  }
+
+  .primaryBtn,
+  .ghostBtn {
+    width: 100%;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 16px 12px;
+  }
+
+  .cardIcon {
+    font-size: 32px;
+  }
+
+  .ctaCard {
+    padding: 20px 16px;
+  }
+
+  .ctaTitle {
+    font-size: 18px;
+  }
+
+  .ctaText {
+    font-size: 14px;
+  }
+}

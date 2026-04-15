@@ -1,0 +1,284 @@
+'use client';
+
+import Link from 'next/link';
+import { GlassButton } from '@/components/GlassButton';
+import { AnimatedText } from '@/components/AnimatedText';
+import { DynamicBackground } from '@/components/DynamicBackground';
+import styles from './page.module.css';
+
+const highlights = [
+  { title: 'Passenger capacity', value: '4', subtitle: 'Seats' },
+  { title: 'Engine', value: 'Indoor RT', subtitle: 'Nav-core' },
+  { title: 'Power', value: '503', subtitle: 'Routes/hr' },
+  { title: 'Mode', value: 'AUTO', subtitle: 'Adaptive' },
+  { title: 'Response', value: '3.7', subtitle: 'sec' },
+];
+
+export default function Home() {
+  return (
+    <main className={styles.page}>
+      <DynamicBackground />
+      
+      <div className={styles.shell}>
+        {/* Top Bar */}
+        <div className={styles.topbar}>
+          <div className={styles.brandGroup}>
+            <AnimatedText 
+              className={styles.brand}
+              animationType="slideUp"
+              staggerDelay={80}
+              duration={600}
+            >
+              NavWays
+            </AnimatedText>
+            <div className={styles.liveBadge}>
+              <span className={styles.liveDot} />
+              Live indoor showcase
+            </div>
+          </div>
+
+          <div className={styles.navPills}>
+            <a href="#about-nav" className={`${styles.navPill} ${styles.navPillActive}`}>
+              About Nav
+            </a>
+            <Link href="/how-it-works" className={styles.navPill}>
+              How It Works
+            </Link>
+            <Link href="/ar-navigation" className={styles.navPill}>
+              Start NavMe
+            </Link>
+          </div>
+
+          <div className={styles.iconGroup}>
+            <button className={styles.iconButton}>⌕</button>
+            <button className={styles.iconButton}>☰</button>
+          </div>
+        </div>
+
+        {/* Hero */}
+        <div className={styles.heroGrid}>
+          <section className={styles.showcase}>
+            <div className={styles.showcaseGlow} />
+
+            <div className={styles.showcaseContent}>
+              <div className={styles.heroCopy}>
+                <h1 className={styles.heroTitle}>
+                  <AnimatedText
+                    animationType="slideUp"
+                    staggerDelay={60}
+                    duration={1000}
+                    delay={200}
+                  >
+                    NavWays Indoor
+                  </AnimatedText>
+                  <br />
+                  <span className={styles.heroMuted}>
+                    <AnimatedText
+                      animationType="slideUp"
+                      staggerDelay={60}
+                      duration={1000}
+                      delay={400}
+                    >
+                      Experience
+                    </AnimatedText>
+                  </span>
+                </h1>
+                <p className={styles.heroText}>
+                  <AnimatedText
+                    animationType="fade"
+                    staggerDelay={20}
+                    duration={800}
+                    delay={600}
+                  >
+                    A premium indoor navigation interface with AR guidance, live route intelligence, and emergency-safe orchestration.
+                  </AnimatedText>
+                </p>
+
+                  <div className={styles.heroActions}>
+                    <GlassButton variant="primary" size="lg">
+                      Launch Demo
+                    </GlassButton>
+                    <GlassButton variant="glass" size="lg">
+                      Explore Features
+                    </GlassButton>
+                  </div>
+
+                  <AnimatedSection animationType="slideInUp" duration={600} delay={800}>
+                    <div className={styles.previewCard}>
+                      <p className={styles.kicker}>Preview note</p>
+                      <p className={styles.previewText}>
+                        The app now follows the same clean, premium showroom style with soft shadows, rounded cards, and strong contrast.
+                      </p>
+                    </div>
+                  </AnimatedSection>
+                </div>
+              </div>
+
+              <div className={styles.centerStageWrap}>
+                <div className={styles.centerStage}>
+                  <div className={styles.stageBorder} />
+                  <div className={styles.stageGlow} />
+                  <div className={styles.leftRail} />
+                  <div className={styles.rightRail} />
+                  <div className={styles.centerBody} />
+                  <div className={styles.centerWindow} />
+                </div>
+              </div>
+            </section>
+        </div>
+
+        {/* About Section */}
+        <AnimatedSection animationType="slideInUp" duration={800} delay={0}>
+          <section id="about-nav" className={styles.aboutSection}>
+            <div className={styles.aboutHeader}>
+              <p className={styles.kicker}>About NavMe</p>
+              <h2 className={styles.aboutTitle}>
+                <AnimatedText
+                  animationType="slideUp"
+                  staggerDelay={40}
+                  duration={900}
+                >
+                  Voice-assisted AR indoor navigation for real spaces
+                </AnimatedText>
+              </h2>
+              <p className={styles.aboutText}>
+                <AnimatedText
+                  animationType="fade"
+                  staggerDelay={15}
+                  duration={800}
+                  delay={200}
+                >
+                  NavMe helps users navigate complex indoor environments using voice-assisted augmented reality.
+                  It combines live camera view, spoken guidance, and directional overlays so users can follow clear
+                  path instructions like straight, left, and right throughout the layout.
+                </AnimatedText>
+              </p>
+            </div>
+
+            <div className={styles.aboutGrid}>
+              {[
+                {
+                  kicker: 'Core Service',
+                  title: 'Indoor AR route guidance',
+                  text: 'Designed for colleges, hospitals, malls, and offices where GPS is unreliable. NavMe maps internal paths and guides users floor-to-floor with visual AR cues.',
+                },
+                {
+                  kicker: 'Voice + AR',
+                  title: 'Hands-free navigation support',
+                  text: 'Users can request destinations by voice and follow arrows in camera mode. This improves accessibility and reduces confusion in large buildings.',
+                },
+                {
+                  kicker: 'Safety',
+                  title: 'Emergency-aware pathing',
+                  text: 'During incidents, users can be redirected toward safe exits using emergency route logic. The same UI supports fast decision-making under pressure.',
+                },
+              ].map((card, index) => (
+                <AnimatedSection 
+                  key={card.title}
+                  animationType="slideInUp" 
+                  duration={600} 
+                  delay={300 + index * 100}
+                >
+                  <article className={styles.infoCard}>
+                    <p className={styles.kicker}>{card.kicker}</p>
+                    <h3 className={styles.infoTitle}>{card.title}</h3>
+                    <p className={styles.infoText}>{card.text}</p>
+                  </article>
+                </AnimatedSection>
+              ))}
+            </div>
+
+            <div className={styles.videoGrid}>
+              {[
+                {
+                  kicker: 'Demo Video 01',
+                  title: 'AR camera route walkthrough',
+                  src: 'https://www.youtube.com/embed/9No-FiEInLA',
+                  alt: 'NavMe AR Walkthrough Demo',
+                },
+                {
+                  kicker: 'Demo Video 02',
+                  title: 'Voice-assisted indoor navigation',
+                  src: 'https://www.youtube.com/embed/bq8mW5fR2P8',
+                  alt: 'NavMe Voice Navigation Demo',
+                },
+              ].map((video, index) => (
+                <AnimatedSection 
+                  key={video.title}
+                  animationType="slideInUp" 
+                  duration={600} 
+                  delay={200 + index * 100}
+                >
+                  <article className={styles.videoCard}>
+                    <p className={styles.kicker}>{video.kicker}</p>
+                    <h3 className={styles.videoTitle}>{video.title}</h3>
+                    <div className={styles.videoFrame}>
+                      <iframe
+                        src={video.src}
+                        title={video.alt}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  </article>
+                </AnimatedSection>
+              ))}
+            </div>
+          </section>
+        </AnimatedSection>
+
+        {/* Bottom strip */}
+        <AnimatedSection animationType="slideInUp" duration={800} delay={0}>
+          <div className={styles.bottomStrip}>
+            <div className={styles.stripHeader}>
+              <div>
+                <div className={styles.featureHeader}>
+                  <span>Feature Highlights</span>
+                  <span className={styles.infoBubble}>i</span>
+                </div>
+                <p className={styles.kicker}>Premium dashboard presentation</p>
+              </div>
+
+              <div className={styles.colorRow}>
+                <span className={styles.kicker}>Colors</span>
+                {['#d8d5cf', '#e24b3c', '#2f6df6', '#f1c27a', '#111111'].map((color) => (
+                  <span key={color} className={styles.colorDot} style={{ backgroundColor: color }} />
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.highlightGrid}>
+              {highlights.map((item, index) => (
+                <AnimatedSection 
+                  key={item.title}
+                  animationType="scaleUp" 
+                  duration={600} 
+                  delay={100 + index * 80}
+                >
+                  <div className={`${styles.highlightCard} ${index === 3 ? styles.highlightCardDark : ''}`}>
+                    <p className={`${styles.kicker} ${index === 3 ? styles.kickerDark : ''}`}>
+                      {item.title}
+                    </p>
+                    <div className={styles.highlightRow}>
+                      <div>
+                        <div className={`${styles.highlightValue} ${index === 3 ? styles.highlightValueDark : ''}`}>
+                          {item.value}
+                        </div>
+                        <p className={`${styles.highlightSubtitle} ${index === 3 ? styles.highlightSubtitleDark : ''}`}>
+                          {item.subtitle}
+                        </p>
+                      </div>
+                      <div className={`${styles.highlightGlyph} ${index === 3 ? styles.highlightGlyphDark : ''}`}>
+                        ⦿
+                      </div>
+                    </div>
+                  </div>
+                </AnimatedSection>
+              ))}
+            </div>
+          </div>
+        </AnimatedSection>
+      </div>
+    </main>
+  );
+}
